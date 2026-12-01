@@ -259,6 +259,15 @@ export default function HomeScreen() {
         <View style={styles.footer}>
           <View style={styles.footerRule} />
           <Text style={styles.footerText}>PRIVATE BY DESIGN · INSPECTED LOCALLY</Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="About APK Peek"
+            onPress={() => router.push("/about")}
+            style={({ pressed }) => [styles.aboutLink, pressed && styles.buttonPressed]}
+          >
+            <Ionicons name="information-circle-outline" size={16} color={COLORS.mint} />
+            <Text style={styles.aboutLinkText}>ABOUT APK PEEK</Text>
+          </Pressable>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -411,4 +420,6 @@ const styles = StyleSheet.create({
   footer: { alignItems: "center", marginTop: 30, gap: 12 },
   footerRule: { width: 42, height: 2, borderRadius: 2, backgroundColor: COLORS.border },
   footerText: { color: COLORS.muted, fontSize: 8, fontWeight: "700", letterSpacing: 1.5 },
+  aboutLink: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 38, paddingHorizontal: 10 },
+  aboutLinkText: { color: COLORS.soft, fontSize: 9, fontWeight: "800", letterSpacing: 1.2 },
 });

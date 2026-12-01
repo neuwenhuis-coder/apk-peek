@@ -1,6 +1,10 @@
 # APK Peek
 
-A standalone, read-only Android APK inspector. Choose an APK from device storage to view its package name, version, minimum Android SDK, and declared permissions.
+**Drop an APK in. Get the receipts.**
+
+Package name, version, min SDK, and every permission the thing dares to ask for — read straight off the manifest, on-device, in seconds.
+
+No uploads. No installs. No execution. Just the truth about what the file wants access to, and nothing leaving your phone.
 
 ## Features
 
@@ -19,7 +23,9 @@ A standalone, read-only Android APK inspector. Choose an APK from device storage
 
 ## Privacy and safety
 
-APK inspection runs locally on the device. The selected APK is not uploaded, modified, installed, or executed, and the picker’s temporary cached copy is deleted after inspection. File access comes from the user’s system document-picker selection rather than all-files access. The Android configuration blocks network permission. The token value stays in screen memory and is not validated or sent; it is cleared when leaving the page.
+APK inspection runs locally on the device. The selected APK is not uploaded, modified, installed, or executed. The Android configuration blocks network permission, and file access comes from the user’s system document-picker selection rather than all-files access. The token value stays in screen memory and is not validated or sent; it is cleared when leaving the page.
+
+The picker creates a temporary cached copy of the selected APK. After the copy is available, the app attempts to delete it in a `finally` cleanup after inspection, including handled read errors. Deletion is best-effort. If Android terminates the process mid-read, the cleanup code cannot run, so the copy may remain in app cache until Android reclaims it; immediate deletion cannot be guaranteed in that case.
 
 ## Use the app
 
@@ -32,6 +38,12 @@ The report covers manifest metadata only; it is not a malware scan and does not 
 ## Token entry
 
 The optional token page is a plain local-only input screen. It masks the value by default and lets you reveal or clear it. The token is not validated, saved, or sent anywhere and is cleared when you leave the page. This screen does not sign in to Expo or use EAS, so no API key is needed.
+
+## Store listing copy
+
+**Sober description:** A standalone, read-only Android APK inspector. Pick an APK from device storage to read its package name, version, minimum SDK, and declared permissions — entirely on-device.
+
+**Short description (80 characters maximum):** `Read-only on-device APK inspector: package, version, SDK, permissions.`
 
 ## Development checks
 
