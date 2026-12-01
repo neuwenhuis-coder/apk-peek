@@ -4,6 +4,8 @@
 
 Build a standalone, read-only Android app for Android 8 (API 26) and newer. The user selects an APK with Android’s system document picker. The app reads the file locally and displays the package name, version, minimum SDK, and requested permissions. It does not upload, modify, install, or execute the APK.
 
+Add a separate Expo token-entry page as a plain UI only. The value is masked by default, held only in screen memory, cleared when leaving the page, and is not validated, persisted, transmitted, or used to connect to Expo. No API key or service configuration is required.
+
 ## Implementation and data flow
 
 Use the initialized Expo Router / React Native / TypeScript project. `expo-document-picker` selects and copies the chosen document into the app cache. `expo-file-system` reads the temporary copy as bytes (not a Base64 string), and `fflate` extracts only `AndroidManifest.xml` from the ZIP archive while rejecting manifests larger than 16 MB before inflation. A small parser decodes the Android binary XML string pool and start-element attributes. The resulting metadata stays in memory; the temporary picker copy is deleted after inspection. No backend request, database, analytics, network upload, broad storage permission, or persistent APK copy is used.
@@ -12,7 +14,8 @@ Set the Android minimum SDK to API 26. Keep the Expo native APK build to the sup
 
 ## Project structure
 
-- `app/(tabs)/index.tsx`: single-screen picker, progress/error/empty states, metadata summary, and permission list.
+- `app/(tabs)/index.tsx`: APK picker, progress/error/empty states, metadata summary, permission list, and link to the token utility.
+- `app/token.tsx`: separate local-only Expo token-entry page with masked input, show/hide and clear controls, and return navigation.
 - `lib/apk-inspector.ts`: bounded selective ZIP extraction, Android binary XML parsing, and typed metadata result.
 - `app.config.ts`: Android API 26 minimum SDK and the existing app identity.
 - `assets/images/`: launcher and adaptive-icon artwork.

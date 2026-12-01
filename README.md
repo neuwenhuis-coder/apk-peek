@@ -9,6 +9,7 @@ A standalone, read-only Android APK inspector. Choose an APK from device storage
 - Displays package name, version name and code, minimum SDK, and a sorted list of declared permissions.
 - Reports Android’s default minimum SDK when the manifest does not specify one.
 - Shows recoverable errors for invalid APKs or unreadable manifests.
+- Includes an optional Expo token-entry screen. It is a local input field only and does not connect to Expo.
 
 ## Compatibility
 
@@ -18,7 +19,7 @@ A standalone, read-only Android APK inspector. Choose an APK from device storage
 
 ## Privacy and safety
 
-APK inspection runs locally on the device. The selected APK is not uploaded, modified, installed, or executed. The picker’s temporary cached copy is deleted after inspection. The app does not request broad storage access or network permission.
+APK inspection runs locally on the device. The selected APK is not uploaded, modified, installed, or executed, and the picker’s temporary cached copy is deleted after inspection. File access comes from the user’s system document-picker selection rather than all-files access. The Android configuration blocks network permission. The token value stays in screen memory and is not validated or sent; it is cleared when leaving the page.
 
 ## Use the app
 
@@ -27,6 +28,10 @@ APK inspection runs locally on the device. The selected APK is not uploaded, mod
 3. Review the package details and requested permissions.
 
 The report covers manifest metadata only; it is not a malware scan and does not assess the safety of an APK.
+
+## Token entry
+
+The optional token page is a plain local-only input screen. It masks the value by default and lets you reveal or clear it. The token is not validated, saved, or sent anywhere and is cleared when you leave the page. This screen does not sign in to Expo or use EAS, so no API key is needed.
 
 ## Development checks
 

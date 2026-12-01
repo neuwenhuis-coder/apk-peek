@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
 import * as FileSystem from "expo-file-system/legacy";
@@ -59,6 +60,7 @@ function EmptyState() {
 }
 
 export default function HomeScreen() {
+  const router = useRouter();
   const [metadata, setMetadata] = useState<ApkMetadata | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -168,9 +170,26 @@ export default function HomeScreen() {
             <Ionicons name="phone-portrait-outline" size={15} color={COLORS.mint} />
             <Text style={styles.localNoteText}>Your file stays on this device. Nothing is uploaded.</Text>
           </View>
-        </View>
+          </View>
 
-        {error ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Open local Expo token entry"
+            onPress={() => router.push("/token")}
+            style={({ pressed }) => [styles.tokenCard, pressed && styles.buttonPressed]}
+          >
+            <View style={styles.tokenIcon}>
+              <Ionicons name="key-outline" size={19} color={COLORS.mint} />
+            </View>
+            <View style={styles.tokenCopy}>
+              <Text style={styles.tokenEyebrow}>LOCAL UTILITY</Text>
+              <Text style={styles.tokenTitle}>Open token entry</Text>
+              <Text style={styles.tokenDescription}>Paste a token locally. It is not saved or sent.</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={COLORS.muted} />
+          </Pressable>
+
+          {error ? (
           <View accessibilityRole="alert" style={styles.errorCard}>
             <Ionicons name="alert-circle-outline" size={20} color={COLORS.danger} />
             <Text style={styles.errorText}>{error}</Text>
@@ -286,6 +305,29 @@ const styles = StyleSheet.create({
     padding: 18,
     marginBottom: 16,
   },
+  tokenCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    padding: 14,
+    marginBottom: 16,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    backgroundColor: "#0F1E1F",
+  },
+  tokenIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: COLORS.surfaceRaised,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  tokenCopy: { flex: 1 },
+  tokenEyebrow: { color: COLORS.mint, fontSize: 9, fontWeight: "800", letterSpacing: 1.2, marginBottom: 4 },
+  tokenTitle: { color: COLORS.text, fontSize: 14, fontWeight: "700" },
+  tokenDescription: { color: COLORS.muted, fontSize: 11, lineHeight: 15, marginTop: 4 },
   cardHeading: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 18 },
   cardEyebrow: { color: COLORS.muted, fontSize: 9, fontWeight: "800", letterSpacing: 1.4, marginBottom: 5 },
   cardTitle: { color: COLORS.text, fontSize: 17, fontWeight: "700" },
